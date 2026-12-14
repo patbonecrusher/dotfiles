@@ -99,6 +99,7 @@ packages:
     - ngrok
     - numi
     - obsidian
+    - patbonecrusher/tap/paddock
     - raindropio
     - rapidapi
     - raycast
