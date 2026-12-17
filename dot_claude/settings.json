@@ -1,5 +1,5 @@
 {
-  "model": "claude-fable-5-1[1m]",
+  "model": "fable",
   "hooks": {
     "SessionStart": [
       {
@@ -20,8 +20,8 @@
           {
             "type": "command",
             "command": "\"$HOME/.local/scripts/paddock-hook\"",
-            "async": true,
-            "timeout": 5
+            "timeout": 5,
+            "async": true
           }
         ]
       }
@@ -32,8 +32,8 @@
           {
             "type": "command",
             "command": "\"$HOME/.local/scripts/paddock-hook\"",
-            "async": true,
-            "timeout": 5
+            "timeout": 5,
+            "async": true
           }
         ]
       }
@@ -44,8 +44,8 @@
           {
             "type": "command",
             "command": "\"$HOME/.local/scripts/paddock-hook\"",
-            "async": true,
-            "timeout": 5
+            "timeout": 5,
+            "async": true
           }
         ]
       }
@@ -56,8 +56,8 @@
           {
             "type": "command",
             "command": "\"$HOME/.local/scripts/paddock-hook\"",
-            "async": true,
-            "timeout": 5
+            "timeout": 5,
+            "async": true
           }
         ]
       }
@@ -102,6 +102,6 @@
   },
   "tui": "fullscreen",
   "skipDangerousModePermissionPrompt": true,
-  "theme": "dark",
+  "theme": "auto",
   "agentPushNotifEnabled": true
 }

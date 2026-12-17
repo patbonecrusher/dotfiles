@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# description: Build this morning's brief — schedule and action items — and open it.
+
+set -euo pipefail
+
+VAULT="${COS_VAULT:-$HOME/Projects/my-brain}"
+
+if [[ ! -d "$VAULT" ]]; then
+  echo "brief: vault not found at $VAULT" >&2
+  echo "       set COS_VAULT to override" >&2
+  exit 1
+fi
+
+exec /usr/bin/python3 "$VAULT/meta/scripts/brief.py" "$@"

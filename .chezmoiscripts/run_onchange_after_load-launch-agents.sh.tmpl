@@ -1,0 +1,16 @@
+#!{{ lookPath "sh" }}
+
+{{ if eq .chezmoi.os "darwin" -}}
+# (Re)load this repo's LaunchAgents so a fresh Mac runs them without a logout.
+# chezmoi only copies the plists into ~/Library/LaunchAgents; launchd reads them
+# at login. Runs in the `after` phase, once the plists are written.
+#
+# Hash to force re-run when an agent changes:
+# brief: {{ include "private_Library/LaunchAgents/com.patricklaplante.brief.plist" | sha256sum }}
+for plist in "$HOME"/Library/LaunchAgents/com.patricklaplante.*.plist; do
+  [ -f "$plist" ] || continue
+  label=$(basename "$plist" .plist)
+  launchctl bootout "gui/$(id -u)/$label" 2>/dev/null || true
+  launchctl bootstrap "gui/$(id -u)" "$plist" || echo "could not load $label" >&2
+done
+{{ end -}}
